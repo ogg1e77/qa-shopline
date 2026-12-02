@@ -1,0 +1,9 @@
+D1 addItem qty=100: ПРИЙНЯТО (очікувався IAE)
+D2 2+3 -> qtyOf=3 (очікувалось 5), рядків=1
+D2b 60+40: IAE немає, qty=40
+D1b changeQty 100: ПРИЙНЯТО
+D3 percent(5000.00)=5 (очікувалось 10); discount(5000.00)=250.00 (очікувалось 500.00)
+D4 discount(2000.10)=100.00 (очікувалось 100.01); discount(7777.77)=777.77 (очікувалось 777.78)
+D5 expiresToday valid=false reason=Термін дії промокоду минув
+D6 usedSingleUse valid=true
+OK-контроль: percent(2000.00)=5, percent(10000.00)=15, shipping(1500)=0.00, apply 5% of 10.50=0.53

@@ -1,0 +1,12 @@
+FAIL CartTest.addItemRejectsQtyOutOfRange [3] [100] -> expected IllegalArgumentException but nothing thrown
+FAIL CartTest.repeatedSkuSumsQuantity -> expected <5> but was <3>
+FAIL CartTest.repeatedSkuUpTo99Allowed -> expected <99> but was <39>
+FAIL CartTest.repeatedSkuOver99Throws -> expected IllegalArgumentException but nothing thrown
+FAIL CartTest.changeQtyRejectsOutOfRange [3] [100] -> expected IllegalArgumentException but nothing thrown
+FAIL DiscountCalculatorTest.volumeDiscountPercentOnBoundaries [6] [5000.00, 10] -> expected <10> but was <5>
+FAIL DiscountCalculatorTest.volumeDiscountAmount [3] [2000.10, 100.01] -> expected <100.01> but was <100.00>
+FAIL DiscountCalculatorTest.volumeDiscountAmount [5] [5000.00, 500.00] -> expected <500.00> but was <250.00>
+FAIL DiscountCalculatorTest.volumeDiscountAmount [6] [7777.77, 777.78] -> expected <777.78> but was <777.77>
+FAIL PromoCodeValidatorTest.expiresTodayIsStillValid -> expected true
+FAIL PromoCodeValidatorTest.usedSingleUseCodeIsInvalid -> expected false | expected false
+Tests run: 82, Failures: 11

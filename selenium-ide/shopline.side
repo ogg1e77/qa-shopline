@@ -1,0 +1,173 @@
+{
+  "id": "93ca5677-66d7-4f96-8a02-ca2005923cfe",
+  "version": "2.0",
+  "name": "shopline",
+  "url": "https://practicesoftwaretesting.com",
+  "tests": [
+    {
+      "id": "b84a6fac-c005-4f95-9254-c2a2bfa093f2",
+      "name": "TC-001 вхід із хибним паролем",
+      "commands": [
+        {
+          "id": "787f9d8f-8c69-4e40-bfcb-115064409520",
+          "comment": "",
+          "command": "open",
+          "target": "/auth/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "02a7ee76-5189-4a38-9f72-970877c67697",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1280x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e857866f-12c3-484f-9d9a-2b006eb09e4e",
+          "comment": "чекаємо на форму, а не sleep",
+          "command": "waitForElementVisible",
+          "target": "id=email",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "ca4391bd-bbe9-4113-937a-1876aa08b0ab",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "customer@practicesoftwaretesting.com"
+        },
+        {
+          "id": "a080153d-af5c-454f-af04-29d0f8fc8f75",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "wrongpass1"
+        },
+        {
+          "id": "5cf61c6f-fdf0-4f23-ac4b-c6ce771b4cbe",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test='login-submit']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "72d69fa2-3356-4e68-9a62-b6b1ddfabe2e",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=[data-test='login-error']",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "a903f1f9-c25a-44d1-9d86-6f288d26e975",
+          "comment": "assert: при невдачі тест зупиняється",
+          "command": "assertText",
+          "target": "css=[data-test='login-error']",
+          "targets": [],
+          "value": "Invalid email or password"
+        },
+        {
+          "id": "4caf733a-32dd-4591-a72c-91edf9dc4083",
+          "comment": "verify: невдача фіксується, тест іде далі",
+          "command": "verifyText",
+          "target": "css=[data-test='nav-sign-in']",
+          "targets": [],
+          "value": "Sign in"
+        }
+      ]
+    },
+    {
+      "id": "801e62cf-be46-490b-adde-c15a780d88ef",
+      "name": "TC-004 пошук hammer",
+      "commands": [
+        {
+          "id": "ff89beef-aac8-4d58-91e6-bfee0a6362ce",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f8d87965-9f41-4f45-b8d6-6f35e2b4b092",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1280x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b91ed335-ddd8-434b-befd-6652a733faf5",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=[data-test='search-query']",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "781fb8da-067d-4447-aeea-dda7699c0d38",
+          "comment": "",
+          "command": "type",
+          "target": "css=[data-test='search-query']",
+          "targets": [],
+          "value": "hammer"
+        },
+        {
+          "id": "1111ee5e-cba0-4ba4-94c3-c3c98166f7ad",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-test='search-submit']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3110fc56-ea48-4fde-b749-ccfe9d785c82",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=[data-test='search-caption']",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "265b4309-aaf4-4d26-838a-882d93895581",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=[data-test='search-caption']",
+          "targets": [],
+          "value": "Searched for: hammer"
+        },
+        {
+          "id": "4f277685-4f7e-4cff-ac4b-457c127230a0",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=[data-test='product-name']",
+          "targets": [],
+          "value": "15000"
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "caeda7ec-bbdb-4fca-bb91-27d10ffb69fb",
+      "name": "Default Suite",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "b84a6fac-c005-4f95-9254-c2a2bfa093f2",
+        "801e62cf-be46-490b-adde-c15a780d88ef"
+      ]
+    }
+  ],
+  "urls": [
+    "https://practicesoftwaretesting.com/"
+  ],
+  "plugins": []
+}
