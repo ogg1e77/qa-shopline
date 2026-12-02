@@ -19,7 +19,7 @@
 Див. `docs/ui-scenarios.md`.
 
 ## Підсумок Surefire
-[Вставити після запуску: `Tests run … Failures …` — див. `docs/surefire-summary.md`. Прогноз за сухим прогоном: 82 виклики, 11 червоних = 6 дефектів.]
+`mvn clean test`, 02.12.2026 02:42, Maven 3.9.9, Java 17.0.21.1, Windows 10: **Tests run: 82, Failures: 11, Errors: 0, Skipped: 0**, BUILD FAILURE (очікуваний). 11 червоних викликів відповідають 6 звітам про дефекти; решта 71 проходить. Повний перелік — `docs/surefire-summary.md`. Підсумок UI-набору (`-DexcludedGroups=none`) — [заповнити після запуску].
 
 ## Дефекти модуля v1
 
