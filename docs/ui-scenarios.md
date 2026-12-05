@@ -1,6 +1,6 @@
 # UI-сценарії WebDriver — спринт 4
 
-Demo: https://practicesoftwaretesting.com. Кожен сценарій — один тест-метод, що відповідає тест-кейсу спринта 3 (`docs/sprint3/test-cases.xlsx` у репозиторії команди). Усі UI-тести мають `@Tag("ui")`, очікування — лише `WebDriverWait` (без `Thread.sleep` і `implicitlyWait`), тайм-аут 15 с, браузер `--headless=new --window-size=1280,900`. Локатори перевірено на живому demo 02.12.2026 читанням DOM (атрибути `data-test`).
+Demo: https://practicesoftwaretesting.com. Кожен сценарій — один тест-метод, що відповідає тест-кейсу спринта 3 (`docs/sprint3/test-cases.xlsx` у репозиторії команди). Усі UI-тести мають `@Tag("ui")`, очікування — лише `WebDriverWait` (без `Thread.sleep` і `implicitlyWait`), тайм-аут 15 с, браузер `--headless=new --window-size=1280,900`. Локатори перевірено на живому demo 02.12.2026 читанням DOM (атрибути `data-test`). **Зміна 05.12.2026:** demo перезасівалось, ідентифікатори товарів у URL змінились; сценарії TC-010 і TC-008 тепер знаходять товар за назвою через пошук (`BaseUiTest.openProductByName`), а не за прямою адресою `/product/<ID>`.
 
 | TC | Вимога | Тест-метод | Кроки (дія → локатор) | Очікування перед перевіркою | Перевірка |
 |---|---|---|---|---|---|

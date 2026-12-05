@@ -1,12 +1,11 @@
 # Матриця покриття BL-вимог — спринт 4
 
-Еталон: SRS 1.1, розділ 5. Колонка «Рецензент» заповнюється **іншою** особою (автор не рецензує сам себе) — до цього класи не вважаються пройденими review за чек-листом 5.3.
+Еталон: SRS 1.1, розділ 5. Вимогу BL-30 вилучено в SRS 1.1 (дублювала BL-20), ідентифікатор не перевикористовується: рядка BL-30 у таблиці немає (виправлено у спринті 5; раніше рядок помилково лишався). Колонка «Рецензент» заповнюється **іншою** особою (автор не рецензує сам себе) — до цього класи не вважаються пройденими review за чек-листом 5.3.
 
 | Вимога | Правило (скорочено) | Метод модуля | Тести (клас.метод) | Дефект | Рецензент |
 |---|---|---|---|---|---|
 | BL-10 | qty 1..99, ціна > 0, sku непорожній; інакше IAE, кошик не змінюється; ціна HALF_UP | `Cart.addItem` | `CartTest.addItemStoresLine`, `addItemAcceptsQtyInRange`, `addItemRejectsQtyOutOfRange`, `addItemRejectsNonPositivePrice`, `addItemRejectsBlankSku`, `rejectedAddLeavesCartUnchanged`, `priceRoundedHalfUp` | BUG-008 | [ПІБ рецензента — заповнити] |
 | BL-20 | повторний sku збільшує кількість; сума ≤ 99 | `Cart.addItem` | `CartTest.repeatedSkuSumsQuantity`, `repeatedSkuUpTo99Allowed`, `repeatedSkuOver99Throws` | BUG-009 | [ПІБ рецензента — заповнити] |
-| BL-30 | дублює BL-20 (див. спринт 2) | `Cart.addItem` | ті самі тести, що BL-20 | BUG-009 | [ПІБ рецензента — заповнити] |
 | BL-40 | removeItem, changeQty 1..99, NoSuchElement; subtotal HALF_UP; itemCount; порожній 0.00 / 0 | `Cart.removeItem`, `changeQty`, `subtotal`, `itemCount` | `removeItemDeletesLine`, `removeMissingSkuThrows`, `changeQtySetsNewValue`, `changeQtyRejectsOutOfRange`, `changeQtyMissingSkuThrows`, `subtotalAndItemCount`, `emptyCart` | BUG-008 | [ПІБ рецензента — заповнити] |
 | BL-50 | знижка 5 / 10 / 15 % від 2000 / 5000 / 10000; HALF_UP; від'ємна → IAE | `DiscountCalculator.volumeDiscountPercent`, `volumeDiscount` | `DiscountCalculatorTest.volumeDiscountPercentOnBoundaries`, `volumeDiscountAmount`, `negativeSubtotalThrows`, `discountThenShipping` | BUG-010, BUG-011 | [ПІБ рецензента — заповнити] |
 | BL-60 | доставка 0.00 від 1500, інакше 120.00; від'ємна → IAE | `DiscountCalculator.shippingFee` | `shippingFeeOnBoundaries`, `negativeShippingBaseThrows`, `discountThenShipping` | — | [ПІБ рецензента — заповнити] |
