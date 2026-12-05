@@ -15,13 +15,10 @@ import static org.junit.jupiter.api.Assertions.*;
 @DisplayName("UI · Товар і кошик (F-80, GUI-30)")
 class CheckoutTest extends BaseUiTest {
 
-    private static final String COMBINATION_PLIERS = BASE_URL + "product/01M8T0V2A7Q7G6DNPNWQJ8XBPN";
-    private static final String LONG_NOSE_PLIERS = BASE_URL + "product/01M8T0V2BB50M3NAAV68JGM8CW";
-
     @Test
     @DisplayName("TC-010: Quantity = 100 зводиться до 99 з повідомленням «You can order at most 99 of this product.»")
     void quantity100IsClampedTo99() {
-        driver.get(COMBINATION_PLIERS);
+        openProductByName("Combination Pliers");
         WebElement qty = wait.until(ExpectedConditions.visibilityOfElementLocated(
             By.cssSelector("[data-test='quantity']")));
         qty.clear();
@@ -43,7 +40,7 @@ class CheckoutTest extends BaseUiTest {
     @Test
     @DisplayName("TC-008: для товару Out of stock кнопка «Add to cart» неактивна, «Add to favourites» активна")
     void outOfStockDisablesAddToCart() {
-        driver.get(LONG_NOSE_PLIERS);
+        openProductByName("Long Nose Pliers");
         assertEquals("Out of stock", textOf("out-of-stock"));
         WebElement add = driver.findElement(By.cssSelector("[data-test='add-to-cart']"));
         WebElement favourites = driver.findElement(By.cssSelector("[data-test='add-to-favorites']"));

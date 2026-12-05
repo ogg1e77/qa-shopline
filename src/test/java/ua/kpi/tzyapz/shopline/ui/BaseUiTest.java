@@ -4,6 +4,8 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Tag;
 import org.openqa.selenium.By;
+import org.openqa.selenium.StaleElementReferenceException;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -11,6 +13,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
+import java.util.List;
 
 /**
  * Спільна основа UI-тестів: кожен тест сам відкриває і закриває браузер (чиста сесія, порожній кошик).
@@ -47,5 +50,30 @@ abstract class BaseUiTest {
     protected String textOf(String dataTest) {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(
             By.cssSelector("[data-test='" + dataTest + "']"))).getText();
+    }
+
+    /**
+     * Відкриває сторінку товару за точною назвою через пошук на головній сторінці.
+     * Адреси товарів (ID) на demo змінюються після оновлення постачальника, тому не зашиваються в тест.
+     */
+    protected void openProductByName(String name) {
+        driver.get(BASE_URL);
+        wait.until(ExpectedConditions.visibilityOfElementLocated(
+            By.cssSelector("[data-test='search-query']"))).sendKeys(name);
+        driver.findElement(By.cssSelector("[data-test='search-submit']")).click();
+
+        WebElement card = wait.until(d -> {
+            try {
+                List<WebElement> cards = d.findElements(By.cssSelector("a[data-test^='product-']"));
+                return cards.stream()
+                    .filter(c -> c.findElement(By.cssSelector("[data-test='product-name']")).getText().equals(name))
+                    .findFirst().orElse(null);
+            } catch (StaleElementReferenceException e) {
+                return null; // список перемалювався — спробувати ще раз
+            }
+        });
+        card.click();
+        wait.until(ExpectedConditions.urlContains("/product/"));
+        wait.until(d -> name.equals(d.findElement(By.cssSelector("[data-test='product-name']")).getText()));
     }
 }
